@@ -1,5 +1,7 @@
 package functions
 
+import java.math.BigInteger
+
 /**
  * Lesson: functions in Kotlin.
  *
@@ -12,8 +14,12 @@ fun main() {
     println("Merhabalar ${personName("Halil")}")
 
     print("Faktoriyeli hesaplanacak değeri giriniz : ")
-    val number = readln().toInt()
-    println("$number faktoriyeli : ${factorial(number)}")
+    val number = readln().trim().toIntOrNull()
+    if (number == null || number < 0) {
+        println("Sıfır ya da pozitif bir tam sayı giriniz.")
+    } else {
+        println("$number faktoriyeli : ${factorial(number)}")
+    }
 }
 
 /** Returns the sum of [first] and [second]. */
@@ -29,17 +35,21 @@ fun personName(value: String): String = value
 /**
  * Calculates `n!` with an iterative loop.
  *
- * A more idiomatic alternative is `(1..n).fold(1) { acc, value -> acc * value }`.
+ * The result is a [BigInteger] because factorials grow fast: `13!` no longer
+ * fits in an `Int` and `21!` no longer fits in a `Long`. Those types would
+ * overflow and give a wrong number without any error.
+ *
+ * A more idiomatic alternative is `(1..n).fold(BigInteger.ONE) { acc, value -> acc * value.toBigInteger() }`.
  * The loop is kept here because it is easier to follow while learning.
  *
  * @throws IllegalArgumentException if [n] is negative
  */
-fun factorial(n: Int): Int {
+fun factorial(n: Int): BigInteger {
     require(n >= 0) { "Factorial is not defined for negative numbers: $n" }
 
-    var result = 1
+    var result = BigInteger.ONE
     for (counter in 1..n) {
-        result *= counter
+        result *= counter.toBigInteger()
     }
     return result
 }

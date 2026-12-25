@@ -1,5 +1,6 @@
 package functions
 
+import java.math.BigInteger
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -17,12 +18,18 @@ class FunctionsTest {
 
     @Test
     fun `factorial of zero is one`() {
-        assertEquals(1, factorial(0))
+        assertEquals(BigInteger.ONE, factorial(0))
     }
 
     @Test
     fun `factorial of five is 120`() {
-        assertEquals(120, factorial(5))
+        assertEquals(120.toBigInteger(), factorial(5))
+    }
+
+    @Test
+    fun `large factorials do not overflow`() {
+        assertEquals(6_227_020_800.toBigInteger(), factorial(13))
+        assertEquals("51090942171709440000".toBigInteger(), factorial(21))
     }
 
     @Test

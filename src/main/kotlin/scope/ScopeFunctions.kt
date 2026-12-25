@@ -23,6 +23,7 @@ fun main() {
     // `let` — transform nullable or non-null values; result is the lambda return type.
     val domain = user.email.let { address -> address.substringAfter("@") }
     println("Email domain: $domain")
+    println("Label: ${emailLabel(user.email)}, blank email: ${emailLabel("")}")
 
     // `run` — combine configuration and a computed result on the receiver.
     val greeting = user.run {

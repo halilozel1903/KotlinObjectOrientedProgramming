@@ -48,3 +48,8 @@ registerExample("runDataClasses", "modern.DataAndSealedClassesKt", "Run the data
 registerExample("runScopeFunctions", "scope.ScopeFunctionsKt", "Run the scope functions lesson")
 registerExample("runDelegation", "delegation.DelegationKt", "Run the delegation lesson")
 registerExample("runNestedClasses", "nested.NestedClassesKt", "Run the nested and inner classes lesson")
+
+// Turkish letters print correctly on every system.
+tasks.withType<JavaExec>().configureEach {
+    jvmArgs("-Dstdout.encoding=UTF-8")
+}

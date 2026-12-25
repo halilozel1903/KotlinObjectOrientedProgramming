@@ -15,18 +15,16 @@ fun main() {
         val choice = showMenu() ?: continue
         if (choice == MenuOption.EXIT) break
 
-        print("Birinci sayıyı giriniz : ")
-        val first = readln().toInt()
-        print("İkinci sayıyı giriniz : ")
-        val second = readln().toInt()
+        val first = readNumber("Birinci sayıyı giriniz : ")
+        val second = readNumber("İkinci sayıyı giriniz : ")
 
         when (choice) {
             MenuOption.ADD -> println("Sayıların toplamı : ${add(first, second)}")
-            MenuOption.SUBTRACT -> println("Sayıların cikarimi : ${subtract(first, second)}")
-            MenuOption.MULTIPLY -> println("Sayıların carpımı : ${multiply(first, second)}")
+            MenuOption.SUBTRACT -> println("Sayıların farkı : ${subtract(first, second)}")
+            MenuOption.MULTIPLY -> println("Sayıların çarpımı : ${multiply(first, second)}")
             MenuOption.DIVIDE -> divide(first, second)
-                ?.let { println("Sayıların bolumu : $it") }
-                ?: println("Bölünen sayı sıfır olamaz !!")
+                ?.let { println("Sayıların bölümü : $it") }
+                ?: println("Bölen sayı sıfır olamaz !!")
             MenuOption.EXIT -> Unit
         }
     }
@@ -54,6 +52,15 @@ fun multiply(first: Int, second: Int): Int = first * second
 fun divide(first: Int, second: Int): Int? =
     if (second == 0) null else first / second
 
+/** Asks again until the input is a whole number, so a typo does not end the program. */
+fun readNumber(prompt: String): Int {
+    while (true) {
+        print(prompt)
+        readln().trim().toIntOrNull()?.let { return it }
+        println("Lütfen bir tam sayı giriniz.")
+    }
+}
+
 fun showMenu(): MenuOption? {
     val time = currentTime()
     println("----------- MENU  $time ------------")
@@ -61,10 +68,10 @@ fun showMenu(): MenuOption? {
     println("2 - Çıkar")
     println("3 - Çarp")
     println("4 - Böl")
-    println("5 - Cikis")
+    println("5 - Çıkış")
     print("Seçiminiz : ")
 
-    val choice = readln().toIntOrNull()
+    val choice = readln().trim().toIntOrNull()
     val option = choice?.let(MenuOption::from)
     if (option == null) {
         println("Hatalı giriş yaptınız !!!")

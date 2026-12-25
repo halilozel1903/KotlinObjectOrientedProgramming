@@ -10,9 +10,4 @@ class MethodOverloadingTest {
         assertEquals(18, sumWithDefaults(10, 5, 3))
         assertEquals(22, sumWithDefaults(10, 5, 3, 4))
     }
-
-    @Test
-    fun `sumAll accepts a variable number of values`() {
-        assertEquals(21, intArrayOf(1, 2, 3, 4, 5, 6).sum())
-    }
 }
