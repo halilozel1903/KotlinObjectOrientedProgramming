@@ -6,6 +6,8 @@
 
 Nine small lessons that take you from functions to delegation in Kotlin. Every lesson is a runnable program with its own Gradle task and unit tests.
 
+<img src="docs/screenshots/output.png" width="562" alt="Terminal with the output of ./gradlew -q runInheritance">
+
 ## Quick start
 
 You need JDK 21 or newer. The wrapper downloads Gradle 9.9.4 and Kotlin 2.5.0.
